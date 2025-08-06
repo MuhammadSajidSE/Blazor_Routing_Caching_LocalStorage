@@ -1,0 +1,57 @@
+﻿@page "/signUp"
+@rendermode InteractiveServer
+@inject NavigationManager navmanger
+@inject IJSRuntime js
+
+<div class="container">
+	<div class="row">
+		<div class="col-5">
+			<h2>
+				SignUp
+			</h2>
+			<form @onsubmit="SignUp" @onsubmit:preventDefault>
+				<div class="form-group mt-3">
+					<label for="exampleInputEmail1">Email address</label>
+					<input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email" @bind="email">
+				</div>
+				<div class="form-group mt-3">
+					<label for="exampleInputPassword1">Password</label>
+					<input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password" @bind = "password">
+				</div>
+				<div class="form-group mt-3">
+					<label for="roleSelect">Select Role</label>
+					<select class="form-control" @bind="selectedRole">
+						<option value="Seller">Seller</option>
+						<option value="Customer">Customer</option>
+					</select>
+				</div>
+				<button type="submit" class="btn btn-primary mt-3">Submit</button>
+				<NavLink class="btn btn-primary" href="/login">
+					Go to Login
+				</NavLink>
+
+			</form>
+		</div>
+	</div>
+</div>
+@code {
+	public string selectedRole = "Customer";
+	public string email { get; set; }
+	public string password { get; set; }
+
+	public async void SignUp(){
+		if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(email)){
+			await js.InvokeVoidAsync("alert", "Please fill all the filed.");
+			return;
+		}
+		await js.InvokeVoidAsync("localStorage.setItem", "email", email);
+		await js.InvokeVoidAsync("localStorage.setItem", "password", password);
+		await js.InvokeVoidAsync("localStorage.setItem", "selectrole", selectedRole);
+		navmanger.NavigateTo("/login");
+	}
+
+	public void GotToLogin(){
+		navmanger.NavigateTo("/login");
+
+	}
+}

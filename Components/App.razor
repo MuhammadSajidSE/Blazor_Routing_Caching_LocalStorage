@@ -1,6 +1,5 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,12 +8,34 @@
     <link rel="stylesheet" href="app.css" />
     <link rel="stylesheet" href="RoutingCachingStorage.styles.css" />
     <link rel="icon" type="image/png" href="favicon.png" />
+
+    <script>
+        (function () {
+            const path = window.location.pathname.toLowerCase();
+            const isLoggedIn = localStorage.getItem("login") === "true";
+            const role = localStorage.getItem("selectrole");
+
+            if (["/home", "/about", "/setting"].includes(path) && !isLoggedIn) {
+                window.location.replace("/login");
+            }
+
+        if (path === "/customer" && (!isLoggedIn || role !== "Customer")) {
+            window.location.replace("/login");
+        }
+        if (path === "/seller" && (!isLoggedIn || role !== "Seller")) {
+            window.location.replace("/login");
+        }
+
+            if (path === "/" && sessionStorage.getItem("splashShown") === "true") {
+                window.location.replace("/login");
+            }
+        })();
+    </script>
     <HeadOutlet />
 </head>
 
 <body>
-    <Routes />
+    <Routes @rendermode="InteractiveServer" /> <!-- Blazor entry point -->
     <script src="_framework/blazor.web.js"></script>
 </body>
-
 </html>

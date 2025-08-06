@@ -1,0 +1,24 @@
+﻿@page "/"
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+
+    <h1 class="text-center mt-5">🚀 Splash Screen</h1>
+    <p class="text-center">Redirecting to login...</p>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+            await JS.InvokeVoidAsync("sessionStorage.setItem", "splashShown", "true");
+            await Task.Delay(3000);
+        var isLoggedIn = await JS.InvokeAsync<string>("localStorage.getItem", "login");
+        if (isLoggedIn=="true")
+        {
+            Navigation.NavigateTo("/home",replace: true);
+        }
+        else{
+            Navigation.NavigateTo("/login",replace: true);
+        }
+
+        }
+    }
+}

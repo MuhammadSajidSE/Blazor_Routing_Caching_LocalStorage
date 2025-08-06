@@ -6,4 +6,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Blazr.RenderState.Server" Version="1.0.0" />
+    <PackageReference Include="Blazr.RenderState.WASM" Version="1.0.0" />
+  </ItemGroup>
+
 </Project>

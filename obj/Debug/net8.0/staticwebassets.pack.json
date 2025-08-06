@@ -1,0 +1,45 @@
+{
+  "Files": [
+    {
+      "Id": "E:\\Dot Net Blazor\\RoutingCachingStorage\\RoutingCachingStorage\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\RoutingCachingStorage.bundle.scp.css",
+      "PackagePath": "staticwebassets\\RoutingCachingStorage.fdu3r05ymv.bundle.scp.css"
+    },
+    {
+      "Id": "E:\\Dot Net Blazor\\RoutingCachingStorage\\RoutingCachingStorage\\wwwroot\\app.css",
+      "PackagePath": "staticwebassets\\app.css"
+    },
+    {
+      "Id": "E:\\Dot Net Blazor\\RoutingCachingStorage\\RoutingCachingStorage\\wwwroot\\bootstrap\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\bootstrap\\bootstrap.min.css"
+    },
+    {
+      "Id": "E:\\Dot Net Blazor\\RoutingCachingStorage\\RoutingCachingStorage\\wwwroot\\bootstrap\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\bootstrap\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "E:\\Dot Net Blazor\\RoutingCachingStorage\\RoutingCachingStorage\\wwwroot\\favicon.png",
+      "PackagePath": "staticwebassets\\favicon.png"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.RoutingCachingStorage.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.RoutingCachingStorage.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.RoutingCachingStorage.props",
+      "PackagePath": "build\\RoutingCachingStorage.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.RoutingCachingStorage.props",
+      "PackagePath": "buildMultiTargeting\\RoutingCachingStorage.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.RoutingCachingStorage.props",
+      "PackagePath": "buildTransitive\\RoutingCachingStorage.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

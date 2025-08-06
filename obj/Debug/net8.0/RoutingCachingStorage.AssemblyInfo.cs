@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RoutingCachingStorage")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+72cb22e0f3dafd51575ae7acaa3c3e22b80abf73")]
 [assembly: System.Reflection.AssemblyProductAttribute("RoutingCachingStorage")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RoutingCachingStorage")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

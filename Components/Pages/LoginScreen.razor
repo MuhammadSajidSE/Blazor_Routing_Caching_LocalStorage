@@ -1,0 +1,57 @@
+﻿@page "/login"
+@rendermode InteractiveServer
+@inject NavigationManager navmanager
+@inject IJSRuntime js 
+
+<div class="container">
+    <div class="row">
+        <div class="col-5">
+            <h3>🔐 Login Page</h3>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email address</label>
+                @* Add binding to email property *@
+                <input type="email" class="form-control" id="email" placeholder="Enter email" @bind="email">
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                @* Add binding to password property *@
+                <input type="password" class="form-control" id="password" placeholder="Password" @bind="password">
+            </div>
+
+            <NavLink class="btn btn-primary" href="/signUp">
+                Go to SignUp
+            </NavLink>
+            <button @onclick="Login" class="btn btn-info">
+                Login
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    public string email { get; set; } = "";
+    public string password { get; set; } = "";
+
+    public async Task Login()
+    {
+        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+        {
+            await js.InvokeVoidAsync("alert", "Enter both email and password.");
+            return;
+        }
+
+        var realemail = await js.InvokeAsync<string>("localStorage.getItem", "email");
+        var realpassword = await js.InvokeAsync<string>("localStorage.getItem", "password");
+
+        if (email == realemail && password == realpassword)
+        {
+            await js.InvokeVoidAsync("localStorage.setItem", "login", "true");
+            navmanager.NavigateTo("/home");
+        }
+        else
+        {
+            await js.InvokeVoidAsync("alert", "Invalid email or password.");
+        }
+    }
+}
